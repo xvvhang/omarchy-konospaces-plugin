@@ -50,6 +50,18 @@ BarWidget {
   property string layoutError: ""
   property string actionError: ""
   readonly property bool actionBusy: actionProcess.running
+  readonly property bool barHidden: !!(bar && bar.barHidden)
+  readonly property bool sessionLocked: !!(bar && bar.sessionLocked)
+  readonly property bool hudEnabled: setting("hudWhenBarHidden", true) !== false
+  readonly property var hudWorkspaces: groups.regular.concat(groups.overlays)
+  readonly property var hudScreen: {
+    var window = root.QsWindow.window
+    var candidate = window ? window.screen : null
+    return candidate && candidate.name && candidate.name !== "FALLBACK"
+      && candidate.width > 0 && candidate.height > 0 ? candidate : null
+  }
+  readonly property bool hudVisible: hudEnabled && barHidden && !sessionLocked && !inTraySection
+    && hudScreen !== null && hudWorkspaces.length > 0
 
   Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
   ApplicationResolver { id: applications }
@@ -115,6 +127,8 @@ BarWidget {
     var result = applications.diagnostics()
     result.displayMode = displayMode
     result.monitor = monitorName
+    result.barHidden = barHidden
+    result.hudVisible = hudVisible
     result.activeWorkspace = activeWorkspaceId
     result.activeSpecial = activeSpecial
     result.layout = activeMode
@@ -325,6 +339,17 @@ BarWidget {
       id: minimizedStrip
       hostWidget: root
       windows: root.noIconsMode ? [] : root.minimizedWindows
+    }
+  }
+
+  Variants {
+    model: root.hudVisible ? [root.hudScreen] : []
+    delegate: Component {
+      WorkspaceHud {
+        required property var modelData
+        hostWidget: root
+        screen: modelData
+      }
     }
   }
 }

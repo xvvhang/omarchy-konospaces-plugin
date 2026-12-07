@@ -168,5 +168,32 @@ class WorkspaceActionTests(unittest.TestCase):
                 process.wait(timeout=3)
                 process.stdout.close()
 
+    def test_hidden_bar_workspace_hud_structure(self):
+        hud = (ROOT / 'WorkspaceHud.qml').read_text()
+        widget = (ROOT / 'Workspaces.qml').read_text()
+        for expected in (
+            'PanelWindow {',
+            'WlrLayer.Top',
+            'WlrKeyboardFocus.None',
+            'ExclusionMode.Ignore',
+            'mask: Region {}',
+            'textFormat: Text.PlainText',
+            'Policy.isViewed(',
+            'indicatorOpacity: viewed ? 1 : 0.4',
+            'WlrLayershell.namespace: "omarchy-bar"',
+            'Math.min(baseBackground.a, 0.35)',
+            'barTransparent ? "transparent" : (barGlassy ? glassBackground : baseBackground)',
+            'edgeGap: Style.spacing.xs',
+        ):
+            self.assertIn(expected, hud)
+        self.assertNotIn('border.width', hud)
+        self.assertNotIn('border.color', hud)
+        self.assertNotIn('layoutGlyph', hud)
+        self.assertNotIn('minimizedWindows', hud)
+        self.assertIn('hudWorkspaces: groups.regular.concat(groups.overlays)', widget)
+        self.assertIn('hudVisible: hudEnabled && barHidden && !sessionLocked && !inTraySection', widget)
+        self.assertIn('Variants {', widget)
+        self.assertIn('WorkspaceHud {', widget)
+
 
 if __name__ == '__main__': unittest.main()

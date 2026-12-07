@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.5.0 — 2026-12-07
+
+- Add a top-layer workspace HUD (`WorkspaceHud.qml`) that appears centered along the
+  bar edge only while the bar is hidden, displaying regular and overlay workspaces
+  with opacity emphasis for the active destination.
+- Match the HUD background and Hyprland glass blur to the active bar configuration
+  (`opaque`, `glassy`, or `none`) while matching Dock's borderless rounded shelf
+  geometry and edge spacing.
+- Add the optional `hudWhenBarHidden` setting (enabled by default), expose `barHidden`
+  and `hudVisible` in diagnostics, and add structural regression tests.
+
 ## 1.4.3 — 2026-11-12
 
 - Increase inactive full-color window icon opacity from 30% to 40%; active
