@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.0 — 2026-12-11
+
+- Remove the built-in hidden-bar workspace HUD (`WorkspaceHud.qml` and
+  `hudWhenBarHidden`) in favor of the standalone `konochi.konohud` plugin.
+
 ## 1.5.0 — 2026-12-07
 
 - Add a top-layer workspace HUD (`WorkspaceHud.qml`) that appears centered along the

@@ -32,9 +32,6 @@ omarchy plugin disable omarchy.workspaces
   Opening either highlights it instead of the underlying numbered workspace.
 - **Minimized windows** appear inline after the Dock Window marker. Click a window
   to restore it into the regular workspace selected on that display when clicked.
-- **Hidden-bar workspace HUD** appears centered along the bar edge on the top layer
-  while the bar is hidden, showing only the workspace list (matching the bar's
-  background and the dock's borderless shelf styling).
 - No Hyprland configuration changes or new global keybindings.
 
 ## Settings
@@ -48,9 +45,6 @@ Optional fields on the widget entry in `~/.config/omarchy/shell.json`:
 `displayMode`: `icons` (default, monochrome with the active window in full color),
 `text`, `original` (full color), or `none` (workspace markers only, hiding application
 icons/names and the minimized-window strip).
-
-`hudWhenBarHidden`: `true` (default) shows the centered top-layer workspace HUD while
-the bar is hidden; set to `false` to disable it.
 
 Inactive workspace markers remain at 50% opacity. In full-color mode, inactive
 window icons use 40% opacity; the active window remains fully opaque.
